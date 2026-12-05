@@ -1,5 +1,5 @@
 # --
-# Copyright (C) 2023 Università di Genova
+# Copyright (C) 2026 Università di Genova
 # --
 # This software comes with ABSOLUTELY NO WARRANTY. For details, see
 # the enclosed file COPYING for license information (AGPL). If you
@@ -19,12 +19,13 @@ sub Data {
 
     return if ref $Lang ne 'HASH';
 
-    # Custom/Kernel/Output/HTML/FilterElementPost/ChangeArticleType.pm
-    $Lang->{'Change Article Visibility'} = 'Cambia visibilità articolo';
-    $Lang->{'Change article visibility.'} = 'Cambia visibilità articolo.';
+    $Lang->{'Change customer visibility'} = 'Cambia visibilità per il cliente';
+    $Lang->{'Change Article Visibility'}  = q{Cambia visibilità dell'articolo};
+    $Lang->{'Change article visibility.'} = q{Cambia la visibilità dell'articolo.};
+    $Lang->{'Is visible for customer'}    = 'È visibile per il cliente';
 
-    $Lang->{'Switched on customer visibility'} = 'Rendi visibile al cliente';
-    $Lang->{'Switched off customer visibility'} = 'Rendi non visibile al cliente';
+    $Lang->{'Switched on customer visibility'}  = 'Visibilità per il cliente attivata';
+    $Lang->{'Switched off customer visibility'} = 'Visibilità per il cliente disattivata';
 
     return 1;
 }

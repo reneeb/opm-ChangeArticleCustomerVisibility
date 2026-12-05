@@ -1,5 +1,6 @@
 # --
 # Copyright (C) 2019 - 2023 Perl-Services.de, https://perl-services.de
+# Copyright (C) 2026 Università di Genova
 # --
 # This software comes with ABSOLUTELY NO WARRANTY. For details, see
 # the enclosed file COPYING for license information (AGPL). If you
@@ -34,8 +35,6 @@ sub Run {
     my $ParamObject   = $Kernel::OM->Get('Kernel::System::Web::Request');
     my $TicketObject  = $Kernel::OM->Get('Kernel::System::Ticket');
     my $ArticleObject = $Kernel::OM->Get('Kernel::System::Ticket::Article');
-    my $DBObject      = $Kernel::OM->Get('Kernel::System::DB');
-
     my $DynamicFieldObject        = $Kernel::OM->Get('Kernel::System::DynamicField');
     my $DynamicFieldBackendObject = $Kernel::OM->Get('Kernel::System::DynamicField::Backend');
 
@@ -197,10 +196,12 @@ sub Run {
         my $Success           = $VisibilityChanged ? 0 : 1;
 
         if ( $VisibilityChanged ) {
-            my $SQL     = 'UPDATE article SET is_visible_for_customer = ? WHERE id = ?';
-            $Success = $DBObject->Do(
-                SQL  => $SQL,
-                Bind => [ \$GetParam{$Key}, \$GetParam{ArticleID} ],
+            $Success = $Backend->ArticleUpdate(
+                TicketID  => $GetParam{TicketID},
+                ArticleID => $GetParam{ArticleID},
+                Key       => $Key,
+                Value     => $GetParam{$Key},
+                UserID    => $Self->{UserID},
             );
 
             if ( $Success ) {
@@ -223,17 +224,17 @@ sub Run {
             my $Name = $DynamicFieldConfig->{Name};
 
             # set the value
-            my $Success = $DynamicFieldBackendObject->ValueSet(
+            my $DynamicFieldSuccess = $DynamicFieldBackendObject->ValueSet(
                 DynamicFieldConfig => $DynamicFieldConfig,
                 ObjectID           => $GetParam{ArticleID},
                 Value              => $DynamicFieldData{Value}->{$Name},
                 UserID             => $Self->{UserID},
             );
+
+            $Success = 0 if !$DynamicFieldSuccess;
         }
 
         if ( $Success ) {
-            $TicketObject->_TicketCacheClear( TicketID => $GetParam{TicketID} );
-
             return $LayoutObject->PopupClose(
                 URL => 'Action=AgentTicketZoom&TicketID=' . $GetParam{TicketID},
             );
