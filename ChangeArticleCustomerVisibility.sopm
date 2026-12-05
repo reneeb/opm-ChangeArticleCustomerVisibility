@@ -2,7 +2,7 @@
 <otrs_package version="1.0">
     <!-- GENERATED WITH OPM::Maker::Command::sopm (1.1.1) -->
     <Name>ChangeArticleCustomerVisibility</Name>
-    <Version>6.0.8</Version>
+    <Version>6.0.9</Version>
     <Framework>6.0.x</Framework>
     <Framework>6.1.x</Framework>
     <Framework>6.2.x</Framework>
@@ -13,13 +13,16 @@
     <URL>https://www.perl-services.de</URL>
     <Description Lang="de">Sichtbarkeit für Kunden von Artikeln ändern.</Description>
     <Description Lang="en">Change visibility of articles for customers.</Description>
+    <Description Lang="it">Modifica la visibilità degli articoli per i clienti.</Description>
     <License>GNU AFFERO GENERAL PUBLIC LICENSE Version 3, November 2007</License>
+    <ChangeLog Version="6.0.9" Date="2026-12-07 00:00:00 +0100">Improved compatibility with Znuny 6.5, article updates and package lifecycle handling by Università di Genova.</ChangeLog>
     <Filelist>
         <File Permission="644" Location="Custom/Kernel/Modules/AgentTicketChangeArticleCustomerVisibility.pm" />
         <File Permission="644" Location="Custom/Kernel/Output/HTML/ArticleAction/AgentTicketChangeArticleCustomerVisibility.pm" />
         <File Permission="644" Location="Custom/Kernel/Output/HTML/Templates/Standard/AgentTicketChangeArticleCustomerVisibility.tt" />
         <File Permission="644" Location="Kernel/Config/Files/XML/ChangeArticleCustomerVisibility.xml" />
         <File Permission="644" Location="Kernel/Language/de_ChangeArticleCustomerVisibility.pm" />
+        <File Permission="644" Location="Kernel/Language/it_ChangeArticleCustomerVisibility.pm" />
         <File Permission="644" Location="var/packagesetup/ChangeArticleCustomerVisibility.pm" />
     </Filelist>
     <CodeInstall Type="post"><![CDATA[
@@ -28,4 +31,10 @@
     <CodeUpgrade Type="post"><![CDATA[
         $Kernel::OM->Get('var::packagesetup::' . $Param{Structure}->{Name}->{Content} )->CodeUpgrade();
     ]]></CodeUpgrade>
+    <CodeReinstall Type="post"><![CDATA[
+        $Kernel::OM->Get('var::packagesetup::' . $Param{Structure}->{Name}->{Content} )->CodeReinstall();
+    ]]></CodeReinstall>
+    <CodeUninstall Type="pre"><![CDATA[
+        $Kernel::OM->Get('var::packagesetup::' . $Param{Structure}->{Name}->{Content} )->CodeUninstall();
+    ]]></CodeUninstall>
 </otrs_package>

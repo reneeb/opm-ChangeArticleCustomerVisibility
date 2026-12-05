@@ -19,7 +19,8 @@ sub Data {
 
     return if ref $Lang ne 'HASH';
 
-    # Custom/Kernel/Output/HTML/FilterElementPost/ChangeArticleType.pm
+    # Custom/Kernel/Output/HTML/ArticleAction/AgentTicketChangeArticleCustomerVisibility.pm
+    $Lang->{'Change customer visibility'} = 'Kundensichtbarkeit ändern';
     $Lang->{'Change Article Visibility'} = 'Artikelsichtbarkeit ändern';
     $Lang->{'Change article visibility.'} = 'Artikelsichtbarkeit ändern.';
 

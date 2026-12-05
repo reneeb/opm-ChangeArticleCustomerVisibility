@@ -1,6 +1,6 @@
 {
     "name": "ChangeArticleCustomerVisibility",
-    "version": "6.0.8",
+    "version": "6.0.9",
     "framework": [
         "6.0.x",
         "6.1.x",
@@ -16,11 +16,14 @@
     "license": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, November 2007",
     "description" : {
         "en": "Change visibility of articles for customers.",
-        "de": "Sichtbarkeit für Kunden von Artikeln ändern."
+        "de": "Sichtbarkeit für Kunden von Artikeln ändern.",
+        "it": "Modifica la visibilità degli articoli per i clienti."
     },
     "code" : [
         { "type" : "Install" },
-        { "type" : "Upgrade" }
+        { "type" : "Upgrade" },
+        { "type" : "Reinstall" },
+        { "type" : "Uninstall", "phase": "pre" }
     ],
     "exclude_files" : [
         "doc/ChangeArticleCustomerVisibility.json"

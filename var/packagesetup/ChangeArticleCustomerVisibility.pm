@@ -1,5 +1,6 @@
 # --
 # Copyright (C) 2022 - 2023 Perl-Services.de, https://www.perl-services.de
+# Copyright (C) 2026 Università di Genova
 # --
 # This software comes with ABSOLUTELY NO WARRANTY. For details, see
 # the enclosed file COPYING for license information (AGPL). If you
@@ -13,13 +14,9 @@ use warnings;
 
 use utf8;
 
-use List::Util qw(first);
-
 our @ObjectDependencies = qw(
     Kernel::Config
     Kernel::System::SysConfig
-    Kernel::System::DB
-    Kernel::System::Stats
 );
 
 =head1 SYNOPSIS
@@ -59,10 +56,7 @@ run the code install part
 sub CodeInstall {
     my ( $Self, %Param ) = @_;
 
-    # create dynamic fields 
-    $Self->_DoSysConfigChanges();
-
-    return 1;
+    return $Self->_ArticleActionsUpdate();
 }
 
 =item CodeReinstall()
@@ -76,9 +70,7 @@ run the code reinstall part
 sub CodeReinstall {
     my ( $Self, %Param ) = @_;
 
-    $Self->_DoSysConfigChanges();
-
-    return 1;
+    return $Self->_ArticleActionsUpdate();
 }
 
 =item CodeUpgrade()
@@ -92,9 +84,7 @@ run the code upgrade part
 sub CodeUpgrade {
     my ( $Self, %Param ) = @_;
 
-    $Self->_DoSysConfigChanges();
-
-    return 1;
+    return $Self->_ArticleActionsUpdate();
 }
 
 =item CodeUninstall()
@@ -108,17 +98,15 @@ run the code uninstall part
 sub CodeUninstall {
     my ( $Self, %Param ) = @_;
 
-    $Self->_DoSysConfigChanges();
-
-    return 1;
+    return $Self->_ArticleActionsUpdate( Remove => 1 );
 }
 
-=item _DoSysConfigChanges()
+=item _ArticleActionsUpdate()
 
 =cut
 
-sub _DoSysConfigChanges {
-    my ($Self, %Param) = @_;
+sub _ArticleActionsUpdate {
+    my ( $Self, %Param ) = @_;
 
     my $SysConfigObject = $Kernel::OM->Get('Kernel::System::SysConfig');
     my $ConfigObject    = $Kernel::OM->Get('Kernel::Config');
@@ -127,33 +115,44 @@ sub _DoSysConfigChanges {
     my $ArticleActions = $ConfigObject->Get($Base) || {};
 
     my @Settings;
-    my $Changed;
 
-    for my $Channel ( qw/Internal Phone Email/ ) {
-        if ( !$ArticleActions->{$Channel}->{ChangeArticleCustomerVisibility} ) {
-            $ArticleActions->{$Channel}->{ChangeArticleCustomerVisibility} = {
-                Module => 'Kernel::Output::HTML::ArticleAction::AgentTicketChangeArticleCustomerVisibility',
+    my $ActionName = 'ChangeArticleCustomerVisibility';
+    my $Module     = 'Kernel::Output::HTML::ArticleAction::AgentTicketChangeArticleCustomerVisibility';
+
+    for my $Channel (qw(Internal Phone Email)) {
+        next if ref $ArticleActions->{$Channel} ne 'HASH';
+
+        if ( $Param{Remove} ) {
+            next if !$ArticleActions->{$Channel}->{$ActionName};
+            next if ( $ArticleActions->{$Channel}->{$ActionName}->{Module} || '' ) ne $Module;
+
+            delete $ArticleActions->{$Channel}->{$ActionName};
+        }
+        else {
+            next if $ArticleActions->{$Channel}->{$ActionName};
+
+            $ArticleActions->{$Channel}->{$ActionName} = {
+                Module => $Module,
                 Prio   => 401,
                 Valid  => 1,
             };
-
-            push @Settings, {
-                Name           => $Base . '###' . $Channel,
-                EffectiveValue => $ArticleActions->{$Channel},
-            };
-
-            $Changed = 1;
         }
+
+        push @Settings, {
+            Name           => $Base . '###' . $Channel,
+            EffectiveValue => $ArticleActions->{$Channel},
+        };
     }
 
-    if ( $Changed ) {
-        # update the sysconfig
-        my $Success = $SysConfigObject->SettingsSet(
-            UserID   => 1,
-            Comments => 'Update ArticleActions',
-            Settings => \@Settings,
-        );
-    }
+    return 1 if !@Settings;
+
+    return $SysConfigObject->SettingsSet(
+        UserID   => 1,
+        Comments => $Param{Remove}
+            ? 'Remove ChangeArticleCustomerVisibility article actions'
+            : 'Register ChangeArticleCustomerVisibility article actions',
+        Settings => \@Settings,
+    );
 }
 
 1;
