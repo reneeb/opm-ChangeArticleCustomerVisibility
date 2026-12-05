@@ -20,6 +20,8 @@ sub Data {
     return if ref $Lang ne 'HASH';
 
     $Lang->{'Change customer visibility'} = 'Cambia visibilità per il cliente';
+    $Lang->{'Make visible to customer'}   = 'Rendi visibile al cliente';
+    $Lang->{'Hide from customer'}         = 'Nascondi al cliente';
     $Lang->{'Change Article Visibility'}  = q{Cambia visibilità dell'articolo};
     $Lang->{'Change article visibility.'} = q{Cambia la visibilità dell'articolo.};
     $Lang->{'Is visible for customer'}    = 'È visibile per il cliente';

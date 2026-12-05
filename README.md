@@ -2,7 +2,7 @@
 
 ## English
 
-This package allows agents to change whether a ticket article is visible to customers.
+This package allows agents to change whether a ticket article is visible to customers. The article action label states the available operation—**Make visible to customer** or **Hide from customer**—so visibility is not communicated by color alone.
 
 ### Article action position
 
@@ -22,7 +22,7 @@ Lower priority values are displayed first. Package upgrades and reinstalls prese
 
 ## Deutsch
 
-Dieses Paket ermöglicht Agenten, die Kundensichtbarkeit eines Ticketartikels zu ändern.
+Dieses Paket ermöglicht Agenten, die Kundensichtbarkeit eines Ticketartikels zu ändern. Die Bezeichnung der Artikelaktion nennt die jeweils verfügbare Aktion – **Für Kunden sichtbar machen** oder **Vor Kunden verbergen** –, sodass die Sichtbarkeit nicht nur durch eine Farbe vermittelt wird.
 
 ### Position der Artikelaktion
 
@@ -42,7 +42,7 @@ Niedrigere Prioritätswerte werden zuerst angezeigt. Paketaktualisierungen und N
 
 ## Italiano
 
-Questo pacchetto permette agli agenti di modificare la visibilità al cliente di un articolo del ticket.
+Questo pacchetto permette agli agenti di modificare la visibilità al cliente di un articolo del ticket. Il testo dell'azione indica l'operazione disponibile — **Rendi visibile al cliente** oppure **Nascondi al cliente** — in modo che la visibilità non sia comunicata soltanto tramite il colore.
 
 ### Posizione dell'azione sull'articolo
 
