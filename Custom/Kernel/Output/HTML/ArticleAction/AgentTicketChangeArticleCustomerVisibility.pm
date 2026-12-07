@@ -73,7 +73,9 @@ sub GetConfig {
         "Test=1&" .
         "ArticleID=$Param{Article}->{ArticleID}";
 
-    my $Description = Translatable('Change customer visibility');
+    my $Description = $Param{Article}->{IsVisibleForCustomer}
+        ? Translatable('Hide from customer')
+        : Translatable('Make visible to customer');
 
     my %MenuItem = (
         ItemType    => 'Link',
